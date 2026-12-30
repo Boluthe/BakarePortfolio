@@ -7,7 +7,6 @@ import { useToast } from "@/components/Toast";
 
 const links = [
   { label: "Work", href: "/#work", external: false },
-  { label: "Resume", href: "/cv.pdf", external: true },
   { label: "Contact", href: "/#contact", external: false },
 ];
 

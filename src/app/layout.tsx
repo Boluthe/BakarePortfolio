@@ -4,25 +4,12 @@ import BackToTop from "@/components/BackToTop";
 import StructuredData from "@/components/StructuredData";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { Analytics } from "@vercel/analytics/next";
-import { ThemeProvider } from "@/context/ThemeContext";
-import { ToastProvider } from "@/components/Toast";
+import { Manrope, Sora } from "next/font/google";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bakaretioluwani.tech";
 
-const themeInitScript = `
-  (function() {
-    try {
-      var stored = localStorage.getItem('portfolio_theme');
-      if (stored === 'light') {
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.classList.remove('light');
-      }
-    } catch (e) {}
-  })();
-`;
+const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -106,22 +93,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className="min-h-screen text-slate-100 dark:text-slate-100 light:text-slate-900 font-sans antialiased selection:bg-red-500 selection:text-white relative">
-        <ThemeProvider>
-          <ToastProvider>
-            <StructuredData />
-            <GoogleAnalytics />
-            <Analytics />
-            {children}
-            <BackToTop />
-          </ToastProvider>
-        </ThemeProvider>
+    <html lang="en" className={`${body.variable} ${display.variable}`}>
+      <body className="relative min-h-screen antialiased">
+        <StructuredData />
+        <GoogleAnalytics />
+        <Analytics />
+        {children}
+        <BackToTop />
       </body>
     </html>
   );

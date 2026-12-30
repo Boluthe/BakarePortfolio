@@ -17,26 +17,50 @@ export interface CaseStudy {
   liveUrl?: string;
   githubUrl?: string;
   availableOnRequest?: boolean;
-  status: "Live" | "MVP" | "In Progress";
+  status: "Live" | "MVP" | "In Progress" | "Pre-launch" | "Approved" | "Demo" | "Built";
 }
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "cozy-health",
+    title: "Cozy Health",
+    tagline: "A mental health app for continuous care, built on contract for a client",
+    problem:
+      "Support often stops between appointments. A person's moods, triggers and coping happen day to day, and a clinician only hears about them if the person remembers and chooses to share.",
+    solution:
+      "A mobile app for daily check-ins, mood tracking, journaling and coping tools. People choose whether to share with a connected provider, who sees those check-ins on a dashboard. Sharing starts switched off and can be changed at any time.",
+    architectureBreakdown: [
+      { label: "Mobile app", details: "Daily check-ins, mood tracking, journaling and coping tools, with sharing controlled by the person using it." },
+      { label: "Provider dashboard", details: "A web view where a connected clinician sees what a person has chosen to share." },
+      { label: "Admin CMS", details: "The team updates content on both the mobile app and the landing page from one place, without a developer." },
+      { label: "Backend and APIs", details: "The services behind the app, the dashboard and the CMS." },
+      { label: "Website", details: "The public landing page with the waitlist, at cozyhealth.org." },
+    ],
+    outcome:
+      "Pre-launch: the website is live with a waitlist open, and the mobile app is listed as coming soon on the App Store and Google Play.",
+    role: "Contract developer. I worked on the mobile app, provider dashboard, admin CMS, backend and APIs, and the marketing website.",
+    stack: [],
+    category: "Consumer & SaaS",
+    categories: ["Consumer & SaaS"],
+    liveUrl: "https://cozyhealth.org",
+    status: "Pre-launch",
+  },
+  {
     slug: "maison-darlington",
     title: "Maison Darlington",
-    tagline: "High-performance restaurant e-commerce platform powered by a custom real-time Google Sheets CMS",
+    tagline: "High-performance restaurant e-commerce platform with a custom admin dashboard for menu and price updates",
     problem:
       "Maison Darlington constantly struggled with outdated online menus and pricing. Updating prices manually required either calling a developer every time (which was slow and costly) or editing raw code files directly (which risked breaking the site). As a result, the website quickly fell out of sync with kitchen reality, causing customer frustration over unavailable items and incorrect pricing.",
     solution:
-      "Built a blazing-fast, custom e-commerce web application using React, Tailwind CSS, and Vite, coupled with a bespoke Google Sheets API synchronization engine. The restaurant owner manages menu items, daily pricing, and stock availability directly inside a familiar Google Sheet, while the website synchronizes dynamically in real-time.",
+      "Built a blazing-fast, custom e-commerce web application using React, Tailwind CSS, and Vite, with a custom admin dashboard. The owner changes menu prices and delivery fees there, staff mark dishes as sold out, and the website shows the update without any code change.",
     architectureBreakdown: [
       {
         label: "Frontend & Shopping Cart (React + Vite + Tailwind)",
         details: "Engineered a highly responsive, visually polished e-commerce interface featuring instant category filtering, item customization, and an intuitive shopping cart. Built with Vite and Tailwind CSS to ensure instantaneous page rendering and zero layout shifts across mobile and desktop devices."
       },
       {
-        label: "Custom Google Sheets API Integration",
-        details: "Wrote a custom, lightweight backend synchronization layer directly interfacing with the Google Sheets API v4. Instead of relying on bloated third-party CMS plugins, the system securely fetches, caches, and transforms live spreadsheet data into structured JSON, keeping the frontend perfectly synchronized with the owner's spreadsheet edits."
+        label: "Admin Dashboard & Role-Based Access",
+        details: "A custom dashboard for managing dish, size and extra prices, delivery fees and sold-out items. Access depends on role: staff can mark dishes sold out but cannot change prices, and only the owner can change delivery fees."
       },
       {
         label: "WhatsApp Order Checkout Engine",
@@ -54,19 +78,23 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         phase: "V2 (Custom Google Sheets CMS Integration)",
-        details: "Engineered the custom Google Sheets synchronization integration. Completely eliminated developer maintenance bottlenecks—transforming menu updates from a multi-day engineering request into a 10-second spreadsheet edit by the restaurant owner."
+        details: "Engineered the custom Google Sheets synchronization integration. Completely eliminated developer maintenance bottlenecks—turning menu updates from a developer request into an edit the restaurant owner could make."
       },
       {
         phase: "V3 (Extreme Performance & Mobile SEO Optimization)",
-        details: "Conducted deep Core Web Vitals and PageSpeed audits. Implemented aggressive image compression, next-gen WebP formatting, code splitting, and Cloudflare caching headers. Soared mobile PageSpeed scores from 63 to 84, dramatically improving SEO rankings and mobile customer conversions."
+        details: "Conducted deep Core Web Vitals and PageSpeed audits. Implemented aggressive image compression, next-gen WebP formatting, code splitting, and Cloudflare caching headers. Raised the mobile PageSpeed score from 63 to 84."
+      },
+      {
+        phase: "V4 (Admin Dashboard Upgrade)",
+        details: "Replaced the spreadsheet with a custom admin dashboard with role-based access. The mobile PageSpeed score is now about 96."
       }
     ],
     outcome:
-      "Live and actively used daily by Maison Darlington at maidarlington.com. The restaurant owner independently updates prices and seasonal offerings without writing a single line of code or paying maintenance fees. Demonstrates strong client-facing engineering, bespoke API integrations, and practical infrastructure optimization.",
+      "Live and actively used daily by Maison Darlington at maidarlington.com. The restaurant owner updates prices from the admin dashboard without writing any code, and the mobile PageSpeed score went from 63 to about 96. Demonstrates strong client-facing engineering, access control, and practical infrastructure optimization.",
     role:
-      "Sole Full-Stack & Infrastructure Engineer. Architected and developed the complete React/Vite frontend, engineered the custom Google Sheets API synchronization client, designed the WhatsApp checkout pipeline, and managed all Cloudflare DNS, CDN, and CI/CD infrastructure.",
+      "Sole Full-Stack & Infrastructure Engineer. Architected and developed the complete React/Vite frontend, built the admin dashboard, designed the WhatsApp checkout pipeline, and managed all Cloudflare DNS, CDN, and CI/CD infrastructure.",
     learnings: [
-      "Architecting zero-maintenance client CMS solutions using Google Sheets API as a live data store",
+      "Designing an admin dashboard that lets a client run their own menu, with access set by role",
       "Advanced Core Web Vitals optimization and edge caching strategies using Cloudflare CDN",
       "Conversion rate optimization (CRO) via frictionless WhatsApp direct-order checkout flows"
     ],
@@ -74,7 +102,8 @@ export const caseStudies: CaseStudy[] = [
       "React.js",
       "Tailwind CSS",
       "Vite",
-      "Google Sheets API",
+      "Admin Dashboard",
+      "Role-Based Access Control",
       "Cloudflare CDN",
       "WhatsApp API",
       "GitHub Pages",
@@ -114,11 +143,11 @@ export const caseStudies: CaseStudy[] = [
     evolution: [
       {
         phase: "V1 → V2 (Real-Time Webhook Reconciliation)",
-        details: "Started with basic cron-based reminder scheduling. Upgraded the architecture by adding real-time webhook support to listen for instant payment gateway notifications instead of polling. This eliminated lag and reduced embarrassing false-alarm reminders by over 40%."
+        details: "Started with basic cron-based reminder scheduling. Upgraded the architecture by adding real-time webhook support to listen for instant payment gateway notifications instead of polling. This removed the delay and cut down false-alarm reminders."
       },
       {
         phase: "V2 → V3 (Intelligent Gemini AI Escalation)",
-        details: "Integrated the Gemini API for smart prioritization. Initially, the system dispatched identical reminders for every overdue invoice. In V3, the AI analyzes transaction value and client history to tailor the follow-up tone and priority—drastically increasing recovery rates for high-value accounts."
+        details: "Integrated the Gemini API for smart prioritization. Initially, the system dispatched identical reminders for every overdue invoice. In V3, the AI analyzes transaction value and client history to tailor the follow-up tone and priority—so high-value accounts get the right follow-up."
       },
       {
         phase: "Production Observability & Resilience",
@@ -126,7 +155,7 @@ export const caseStudies: CaseStudy[] = [
       }
     ],
     outcome:
-      "Delivered a live, production-grade platform demonstrating deep operational thinking. Proved the ability to integrate generative AI meaningfully into core financial logic (moving beyond gimmicks), handle high-concurrency async workflows reliably, and design dashboards that finance teams genuinely love using.",
+      "Built a working platform that shows how generative AI can sit inside core financial logic, with asynchronous workflows and dashboards designed around how finance teams work.",
     role:
       "Sole Full-Stack & AI Engineer. Architected the Java 17/Spring Boot backend, designed the PostgreSQL schema and async pipelines, built the React frontend dashboards, and engineered the Gemini AI prompt and evaluation workflows.",
     learnings: [
@@ -147,8 +176,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     category: "AI & Automation",
     categories: ["AI & Automation", "Consumer & SaaS"],
-    githubUrl: "https://github.com/boluthe/invoice-agent",
-    status: "Live",
+    status: "Built",
   },
   {
     slug: "cmr-system",
@@ -183,11 +211,11 @@ export const caseStudies: CaseStudy[] = [
     evolution: [
       {
         phase: "V1 (Legacy Connectivity Gateway)",
-        details: "Launched the initial synchronous API aggregation layer connecting directly to legacy mainframe systems. While successfully unifying customer data on a single dashboard, heavy multi-system joins caused query latencies to exceed 10+ seconds."
+        details: "Launched the initial synchronous API aggregation layer connecting directly to legacy mainframe systems. While successfully unifying customer data on a single dashboard, heavy multi-system joins made queries slow."
       },
       {
         phase: "V2 (Intelligent Caching & Query Optimization)",
-        details: "Engineered and deployed the PostgreSQL intermediate caching and indexing layer. Query response times plummeted from >10 seconds down to sub-second (<800ms) execution, reducing load on core banking mainframes by over 70%."
+        details: "Engineered and deployed the PostgreSQL intermediate caching and indexing layer. Queries became much faster, with much less load on core banking systems."
       },
       {
         phase: "V3 (Granular RBAC & Audit Compliance)",
@@ -199,7 +227,7 @@ export const caseStudies: CaseStudy[] = [
       }
     ],
     outcome:
-      "Approved, adopted, and deployed organization-wide across Union Bank operations. Successfully presented the system architecture, security rigor, and quantitative business impact directly to executive leadership (CIO and CTO). Proved enterprise-grade delivery capability across high-security banking infrastructure, legacy systems integration, and full DevOps lifecycle mastery.",
+      "Approved for organisation-wide use at Union Bank. Presented the system architecture, security approach and business impact directly to executive leadership (CIO and CTO). Proved enterprise-grade delivery capability across high-security banking infrastructure, legacy systems integration, and full DevOps lifecycle mastery.",
     role:
       "Java Backend & DevOps Engineer. Designed and developed the Spring Boot RESTful APIs, engineered the PostgreSQL caching schema, implemented JWT/RBAC security, built the Jenkins CI/CD pipelines, wrote Terraform IaC definitions, and configured Prometheus/ELK observability.",
     learnings: [
@@ -223,7 +251,7 @@ export const caseStudies: CaseStudy[] = [
     category: "Enterprise & Banking",
     categories: ["Enterprise & Banking"],
     availableOnRequest: false,
-    status: "Live",
+    status: "Approved",
   },
   {
     slug: "iroko-ai",
@@ -258,7 +286,7 @@ export const caseStudies: CaseStudy[] = [
       }
     ],
     outcome:
-      "Successfully shipped, tested, and deployed the complete system in just 7 days. The platform was validated on-site by microfinance domain experts during the live demo, proving the ability to lead cross-functional teams under intense time constraints while delivering mission-critical financial software.",
+      "A hackathon demo, built and tested in just 7 days. Microfinance domain experts validated it on-site during the demo, proving the ability to lead cross-functional teams under intense time constraints while delivering mission-critical financial software.",
     role:
       "Project Manager & Backend Lead (Hackathon Team of 5). Wore two hats: As PM, led scope definition, daily standups, unblocking data pipelines, and coordinating frontend, QA, and design deliverables. As Backend Engineer, designed the core REST APIs, PostgreSQL schema, and the dynamic compliance rule engine.",
     learnings: [
@@ -278,7 +306,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     category: "AI & Automation",
     categories: ["AI & Automation", "Enterprise & Banking"],
-    status: "Live",
+    status: "Demo",
   },
   {
     slug: "fmcg-pos",
@@ -287,7 +315,7 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Fast-moving consumer goods (FMCG) retailers and wholesalers across Nigeria rely on disconnected, error-prone tools like paper notebooks, basic calculators, and standalone Excel sheets. Sales transactions are not linked to stock levels in real-time, resulting in severe stockouts, untracked shrinkage, and inaccurate financial reporting. Furthermore, frequent internet outages and unstable power grids mean cloud-only POS software completely paralyzes business operations the moment the network drops.",
     solution:
-      "Architecting and building a resilient, offline-first point-of-sale and inventory management platform specifically engineered for low-connectivity retail environments. Native Flutter tablet applications allow store clerks to process high-speed checkouts seamlessly offline, while a robust Spring Boot backend reconciles local transactions with cloud databases immediately upon network restoration.",
+      "Architected and built a resilient, offline-first point-of-sale and inventory management platform specifically engineered for low-connectivity retail environments. Native Flutter tablet applications allow store clerks to process high-speed checkouts seamlessly offline, while a robust Spring Boot backend reconciles local transactions with cloud databases immediately upon network restoration.",
     architectureBreakdown: [
       {
         label: "Offline-First Mobile Architecture (Flutter & Hive/SQLite)",
@@ -316,14 +344,14 @@ export const caseStudies: CaseStudy[] = [
         details: "Built the Spring Boot cloud synchronization gateway. Solved the critical distributed systems challenge of multi-register concurrency—ensuring that when multiple offline tablets sync simultaneously, stock levels decrement accurately without race conditions."
       },
       {
-        phase: "Phase 3 (Enterprise Analytics & Multi-Store Dashboard — Current Focus)",
-        details: "Currently expanding the web-based managerial dashboard with real-time sales analytics, low-stock notifications, and staff performance metrics ahead of Q4 2026 production deployment."
+        phase: "Phase 3 (Analytics & Multi-Store Dashboard)",
+        details: "Expanded the web-based managerial dashboard with real-time sales analytics, low-stock notifications, and staff performance metrics."
       }
     ],
     outcome:
-      "In active development (Expected production deployment Q4 2026). Solving one of the hardest problems in emerging market retail tech: building reliable, high-speed transactional software that survives network dropouts while maintaining strict data integrity and real-time cloud visibility.",
+      "Deployed to the customer in Q3 2026. It solves one of the hardest problems in emerging market retail tech: building reliable, high-speed transactional software that survives network dropouts while maintaining strict data integrity and real-time cloud visibility.",
     role:
-      "Sole Lead Full-Stack Architect. Designing the Spring Boot backend microservices, building the native Flutter cross-platform tablet client, engineering the offline-to-cloud synchronization state machine, and managing cloud database infrastructure.",
+      "Sole Lead Full-Stack Architect. Designed the Spring Boot backend microservices, built the native Flutter cross-platform tablet client, engineered the offline-to-cloud synchronization state machine, and managed cloud database infrastructure.",
     learnings: [
       "Solving complex distributed systems synchronization, idempotency, and conflict resolution in offline-first mobile apps",
       "Optimizing native mobile UX and database read/write speeds for fast-paced, high-volume retail checkout counters",
@@ -341,7 +369,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     category: "Consumer & SaaS",
     categories: ["Consumer & SaaS"],
-    status: "In Progress",
+    status: "Live",
   },
   {
     slug: "rencash",
@@ -376,15 +404,15 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         phase: "Sprint 4–6 (Underwriting Automation & Risk Scoring)",
-        details: "Integrated the automated credit heuristics engine. Reduced manual underwriter review time by 60% by filtering out high-risk applications automatically and presenting pre-calculated debt ratios to credit officers."
+        details: "Integrated the automated credit heuristics engine. Designed to cut manual underwriter review by filtering out high-risk applications automatically and presenting pre-calculated debt ratios to credit officers."
       },
       {
         phase: "Sprint 7+ (Disbursement Tracking & Production Hardening)",
-        details: "Completed the end-to-end disbursement tracking workflows, automated email/SMS status notifications, and comprehensive audit logs, culminating in a flawless on-time production rollout."
+        details: "Completed the end-to-end disbursement tracking workflows, automated email/SMS status notifications, and comprehensive audit logs."
       }
     ],
     outcome:
-      "Successfully delivered and deployed on schedule using Agile methodologies. Streamlined loan processing times from several days down to a few hours while providing executives with real-time portfolio analytics. Proves dual capability as both a hands-on technical backend architect and a disciplined project manager capable of driving cross-functional delivery.",
+      "Built using Agile methods, to shorten loan processing and give managers a clear view of the portfolio. Proves dual capability as both a hands-on technical backend architect and a disciplined project manager capable of driving cross-functional delivery.",
     role:
       "Co-Developer & Project Manager. Contributed directly to the Spring Boot REST API architecture, database design, and credit engine logic while leading sprint planning, backlog refinement, QA coordination, and stakeholder alignment across the entire project lifecycle.",
     learnings: [
@@ -404,7 +432,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     category: "Enterprise & Banking",
     categories: ["Enterprise & Banking", "Consumer & SaaS"],
-    status: "Live",
+    status: "Built",
   },
   {
     slug: "inventory-management",
@@ -443,11 +471,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         phase: "V3 (Automated Alerts & Expiration Intelligence)",
-        details: "Added the automated batch expiration scanning and reorder threshold notification engine, directly helping merchants eliminate product spoilage and maintain optimal shelf stock."
+        details: "Added the automated batch expiration scanning and reorder threshold notification engine, designed to help merchants reduce spoilage and keep shelves stocked."
       }
     ],
     outcome:
-      "Live and actively deployed across commercial retail and wholesale businesses. Enabled merchants to eliminate stockouts on best-selling goods and cut perishable inventory waste by over 35%. Demonstrates mastery of transactional data integrity, concurrency handling, and full-stack business software development.",
+      "Built for retail and wholesale businesses, to help them avoid stockouts on best-selling goods and waste less perishable stock. Demonstrates mastery of transactional data integrity, concurrency handling, and full-stack business software development.",
     role:
       "Sole Full-Stack Engineer. Architected and developed the Spring Boot backend, designed the relational PostgreSQL schema and concurrency locks, built the React frontend dashboard, and engineered the automated alert cron engine.",
     learnings: [
@@ -467,7 +495,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     category: "Consumer & SaaS",
     categories: ["Consumer & SaaS"],
-    status: "Live",
+    status: "Built",
   },
   {
     slug: "permit-ai",
