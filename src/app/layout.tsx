@@ -14,7 +14,7 @@ const display = Sora({ subsets: ["latin"], variable: "--font-display", display: 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Bakare Tioluwani Boluwatife | Full Stack Engineer",
+    default: "Bakare Tioluwani Boluwatife | Software Engineer & IT Consultant",
     template: "%s - Tioluwani Bakare",
   },
   description:
@@ -23,6 +23,9 @@ export const metadata: Metadata = {
     "Tioluwani Bakare",
     "Bakare Tioluwani Boluwatife",
     "Full Stack Engineer",
+    "IT Consultant",
+    "Motion Designer",
+    "Flutter Developer",
     "Java Software Engineer",
     "Spring Boot Developer",
     "React Developer",
@@ -47,9 +50,9 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
-    title: "Tioluwani Bakare - Full Stack Engineer | Java, Spring Boot & Next.js",
+    title: "Tioluwani Bakare - Software Engineer & IT Consultant",
     description:
-      "Full stack engineer building Java/Spring Boot backends and React/TypeScript frontends. Production banking experience at Union Bank of Nigeria. Open to remote work, UTC+1.",
+      "Java/Spring Boot and React engineer and IT consultant, with banking software experience. Open to new roles and consulting, remote.",
     url: siteUrl,
     siteName: "Tioluwani Bakare Portfolio",
     locale: "en_US",
@@ -65,7 +68,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Tioluwani Bakare - Full Stack Software Engineer",
+    title: "Tioluwani Bakare - Software Engineer & IT Consultant",
     description:
       "Java/Spring Boot and React/Next.js engineer with banking experience.",
     creator: "@boluthecreator",
