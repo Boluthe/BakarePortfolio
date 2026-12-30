@@ -118,10 +118,13 @@ h3,
 }
 
 /* ---------- case study pages ---------- */
-.read-bar { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; background: linear-gradient(90deg, #2fd3a0, #ffc233, #ff6b4a); transform-origin: left; transform: scaleX(0); }
+.read-bar { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; background: #ef4444; transform-origin: left; transform: scaleX(0); }
 @supports (animation-timeline: scroll()) {
-  .read-bar { animation: read linear both; animation-timeline: scroll(root); }
+  /* length and colour both follow how far you have read */
+  .read-bar { animation: read linear both, tint step-end both; animation-timeline: scroll(root), scroll(root); }
 }
+/* one colour for each quarter of the page, picked at random by ReadBar */
+@keyframes tint { 0% { background: var(--read-1, #ef4444); } 25% { background: var(--read-2, #3b82f6); } 50% { background: var(--read-3, #22c55e); } 75%, 100% { background: var(--read-4, #ffc233); } }
 @keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .stage-in { display: flex; justify-content: center; padding-top: 18px; animation: rise .9s ease both; }
 .floaty { animation: floaty 6s ease-in-out infinite; max-width: 100%; }

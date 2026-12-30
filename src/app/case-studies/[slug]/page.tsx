@@ -5,6 +5,7 @@ import SiteHeader from "@/components/ui/SiteHeader";
 import CaseArt from "@/components/ui/CaseArt";
 import Fold from "@/components/ui/Fold";
 import Network from "@/components/ui/Network";
+import ReadBar from "@/components/ui/ReadBar";
 import Year from "@/components/ui/Year";
 import { caseStudies, getCaseStudyBySlug } from "@/data/caseStudies";
 
@@ -68,7 +69,7 @@ export default function CaseStudyPage({
 
   return (
     <div className="overflow-x-clip">
-      <div className="read-bar" aria-hidden />
+      <ReadBar />
       <header className="relative bg-[#0e1230] text-white">
         <Network />
         <div className="relative">
