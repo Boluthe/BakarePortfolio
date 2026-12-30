@@ -20,12 +20,12 @@ export default function CaseArt({ slug, title }: { slug: string; title: string }
         {slug === "maison-darlington" ? (
           <div className="case-frame case-maison">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/mascot.png" alt="Maison Darlington mascot" />
+            <img src="/mascot.webp" alt="Maison Darlington mascot" />
           </div>
         ) : slug === "cozy-health" ? (
           <div className="case-frame">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/cozy-site.jpg" alt={`${title} public website`} className="block h-auto w-full" />
+            <img src="/cozy-site.webp" alt={`${title} public website`} className="block h-auto w-full" />
           </div>
         ) : card ? (
           <div className="case-art" aria-hidden>

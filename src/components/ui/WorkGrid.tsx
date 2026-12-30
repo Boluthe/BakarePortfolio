@@ -130,7 +130,7 @@ const Dashboard = (
 const Mascot = (
   <div className="pv" aria-hidden>
     {/* eslint-disable-next-line @next/next/no-img-element */}
-    <img src="/mascot.png" alt="" className="mascot" />
+    <img src="/mascot.webp" alt="" loading="lazy" decoding="async" width={520} height={552} className="mascot" />
   </div>
 );
 
@@ -139,7 +139,7 @@ const CozySite = (
     <div className="win">
       <Bar label="cozyhealth.org" />
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/cozy-site.jpg" alt="Cozy Health public website" className="block h-auto w-full" />
+      <img src="/cozy-site.webp" alt="Cozy Health public website" loading="lazy" decoding="async" width={960} height={450} className="block h-auto w-full" />
     </div>
   </div>
 );

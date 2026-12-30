@@ -128,7 +128,8 @@ export default function Carousel() {
         {/* kept flat, outside the 3D scene: a photo inside it gets resampled and looks soft */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/portrait.png"
+          src="/portrait.webp"
+          fetchPriority="high"
           alt="Tioluwani Bakare"
           draggable={false}
           className="absolute max-w-none rounded-full bg-[#3a4df0]"
