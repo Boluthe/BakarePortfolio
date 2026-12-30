@@ -2,6 +2,10 @@ import Link from "next/link";
 import type { CaseStudy } from "@/data/caseStudies";
 
 const statusColors: Record<CaseStudy["status"], string> = {
+  Approved: "bg-blue-500/10 text-blue-400 border-blue-500/20",
+  Demo: "bg-amber-500/10 text-amber-400 border-amber-500/20",
+  Built: "bg-slate-500/10 text-slate-300 border-slate-500/20",
+  "Pre-launch": "bg-purple-500/10 text-purple-300 border-purple-500/20 light:bg-purple-100 light:text-purple-800 light:border-purple-300",
   Live: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20 dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 light:bg-emerald-100 light:text-emerald-800 light:border-emerald-300",
   MVP: "bg-blue-500/10 text-blue-400 border-blue-500/20 dark:bg-blue-500/10 dark:text-blue-400 dark:border-blue-500/20 light:bg-blue-100 light:text-blue-800 light:border-blue-300",
   "In Progress": "bg-amber-500/10 text-amber-400 border-amber-500/20 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20 light:bg-amber-100 light:text-amber-800 light:border-amber-300",

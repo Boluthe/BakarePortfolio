@@ -4,25 +4,12 @@ import BackToTop from "@/components/BackToTop";
 import StructuredData from "@/components/StructuredData";
 import GoogleAnalytics from "@/components/GoogleAnalytics";
 import { Analytics } from "@vercel/analytics/next";
-import { ThemeProvider } from "@/context/ThemeContext";
-import { ToastProvider } from "@/components/Toast";
+import { Manrope, Sora } from "next/font/google";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.bakaretioluwani.tech";
 
-const themeInitScript = `
-  (function() {
-    try {
-      var stored = localStorage.getItem('portfolio_theme');
-      if (stored === 'light') {
-        document.documentElement.classList.add('light');
-        document.documentElement.classList.remove('dark');
-      } else {
-        document.documentElement.classList.add('dark');
-        document.documentElement.classList.remove('light');
-      }
-    } catch (e) {}
-  })();
-`;
+const body = Manrope({ subsets: ["latin"], variable: "--font-body", display: "swap" });
+const display = Sora({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -31,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s - Tioluwani Bakare",
   },
   description:
-    "Production-proven Full Stack Software Engineer specializing in Java 17, Spring Boot, microservices, enterprise banking systems, and modern React/Next.js frontends. Based in Lagos, Nigeria.",
+    "Full stack software engineer working with Java 17, Spring Boot and React/Next.js, with banking experience. IT consultant and motion designer. Working remotely, UTC+1.",
   keywords: [
     "Tioluwani Bakare",
     "Bakare Tioluwani Boluwatife",
@@ -41,8 +28,8 @@ export const metadata: Metadata = {
     "React Developer",
     "Next.js Engineer",
     "Union Bank of Nigeria",
-    "Lagos Software Engineer",
-    "Nigerian Backend Developer",
+    "Remote Software Engineer",
+    "Remote Backend Developer",
     "Microservices Architecture",
     "PostgreSQL",
     "Oracle DB 12c",
@@ -62,14 +49,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tioluwani Bakare - Full Stack Engineer | Java, Spring Boot & Next.js",
     description:
-      "Full stack engineer building Java/Spring Boot backends and React/TypeScript frontends. Production banking experience at Union Bank of Nigeria. Open to remote and Lagos-based work.",
+      "Full stack engineer building Java/Spring Boot backends and React/TypeScript frontends. Production banking experience at Union Bank of Nigeria. Open to remote work, UTC+1.",
     url: siteUrl,
     siteName: "Tioluwani Bakare Portfolio",
-    locale: "en_NG",
+    locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/profile.jpg",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "Tioluwani Bakare - Full Stack Engineer Portfolio & Case Studies",
@@ -80,9 +67,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tioluwani Bakare - Full Stack Software Engineer",
     description:
-      "Production Java/Spring Boot & React/Next.js engineer. Shipped enterprise banking systems and AI-powered SaaS platforms.",
+      "Java/Spring Boot and React/Next.js engineer with banking experience.",
     creator: "@boluthecreator",
-    images: ["/profile.jpg"],
+    images: ["/og.png"],
   },
   robots: {
     index: true,
@@ -95,9 +82,6 @@ export const metadata: Metadata = {
       "max-snippet": -1,
     },
   },
-  verification: {
-    google: "google-site-verification=XXXXXXXX", // Ready for custom verification token
-  },
 };
 
 export default function RootLayout({
@@ -106,22 +90,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-      </head>
-      <body className="min-h-screen text-slate-100 dark:text-slate-100 light:text-slate-900 font-sans antialiased selection:bg-red-500 selection:text-white relative">
-        <ThemeProvider>
-          <ToastProvider>
-            <StructuredData />
-            <GoogleAnalytics />
-            <Analytics />
-            {children}
-            <BackToTop />
-          </ToastProvider>
-        </ThemeProvider>
+    <html lang="en" className={`${body.variable} ${display.variable}`}>
+      <body className="relative min-h-screen antialiased">
+        <StructuredData />
+        <GoogleAnalytics />
+        <Analytics />
+        {children}
+        <BackToTop />
       </body>
     </html>
   );

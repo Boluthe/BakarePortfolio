@@ -1,101 +1,170 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --font-inter: "Inter", system-ui, -apple-system, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-}
-
-*, *::before, *::after, html, body {
-  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              border-color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              color 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-              box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
 html {
   scroll-behavior: smooth;
-  background-color: #0d1117;
-}
-
-html.light {
-  background-color: #f8fafc;
+  background-color: #f6f6fb;
 }
 
 body {
-  background-color: #0d1117;
-  color: #f1f5f9;
+  background-color: #f6f6fb;
+  color: #0e1230;
+  font-family: var(--font-body), system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-html.light body {
-  background-color: #f8fafc;
-  color: #0f172a;
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
 }
 
 ::selection {
-  background-color: #10b981;
+  background-color: #3a4df0;
   color: #ffffff;
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
+/* ---------- moving pictures on the carousel cards ---------- */
+.card-shot {
+  background: url("/maison-preview.png") center top / cover;
+  animation: pan 7s ease-in-out infinite alternate;
+}
+@keyframes pan { from { background-position: center 0; } to { background-position: center 100%; } }
+@keyframes grow { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+@keyframes fill { 0% { transform: scaleX(0.05); } 70%, 100% { transform: scaleX(1); } }
+@keyframes blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes pop { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.14); } }
+@keyframes travel { from { transform: translateX(0); } to { transform: translateX(168px); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-34px); } }
+@keyframes spin { from { transform: rotate(0); } to { transform: rotate(360deg); } }
+@keyframes sheen {
+  0%, 55% { transform: translateX(-120px) skewX(-20deg); }
+  100% { transform: translateX(420px) skewX(-20deg); }
 }
 
-.anim-fade-up {
-  opacity: 0;
-  animation: fadeUp 0.5s ease forwards;
+/* ---------- page entrance and scroll animations ---------- */
+.intro { animation: rise 0.8s ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Where scroll animations are unsupported, everything is simply visible. */
+@supports (animation-timeline: view()) {
+  .rv, .rv-l, .rv-r, .rv-z {
+    animation: rv-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  .rv-l { animation-name: rv-left; }
+  .rv-r { animation-name: rv-right; }
+  .rv-z { animation-name: rv-zoom; }
+  .d2 { animation-range: entry 15% entry 110%; }
+  .d3 { animation-range: entry 30% entry 130%; }
+}
+@keyframes rv-up { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+@keyframes rv-left { from { opacity: 0; transform: translateX(-70px); } to { opacity: 1; transform: none; } }
+@keyframes rv-right { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: none; } }
+@keyframes rv-zoom { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
+
+.lift { transition: translate 0.25s ease, box-shadow 0.25s ease; }
+.lift:hover { translate: 0 -8px; box-shadow: 0 18px 36px rgba(14, 18, 48, 0.22); }
+
+/* ---------- morphing line in the hero heading ---------- */
+.mline { display: block; min-height: 1.1em; transition: filter 0.45s ease, opacity 0.45s ease, letter-spacing 0.45s ease; }
+@media (max-width: 760px) { .mline { min-height: 2.2em; } }
+
+/* ---------- project cards ---------- */
+.bento { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.bento > .wide { grid-column: 1 / -1; }
+.pcard { position: relative; display: flex; flex-direction: column; height: 100%; border-radius: 32px; overflow: hidden; transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.2s ease-out, box-shadow 0.3s ease; }
+.pcard:hover { box-shadow: 0 28px 50px rgba(14, 18, 48, 0.2); }
+.pcard::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(320px circle at var(--mx, -400px) var(--my, -400px), rgba(255, 255, 255, 0.16), transparent 70%); }
+.wide .pcard { flex-direction: row; flex-wrap: wrap; }
+.ptext { display: flex; flex-direction: column; gap: 12px; padding: 34px 34px 26px; }
+.wide .ptext { flex: 1 1 340px; justify-content: center; padding: 44px; }
+.ptext h3 { font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -0.02em; }
+.wide .ptext h3 { font-size: 44px; }
+.kicker { font-size: 13px; font-weight: 700; opacity: 0.8; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips span { border: 1px solid currentColor; border-radius: 999px; padding: 5px 13px; font-size: 12px; font-weight: 700; }
+.more { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.more i { font-style: normal; transition: translate 0.25s ease; }
+.pcard:hover .more i { translate: 8px 0; }
+
+/* the picture area of a card */
+.pv { position: relative; height: 320px; margin-top: auto; overflow: hidden; }
+.wide .pv { flex: 1.35 1 420px; height: auto; min-height: 400px; margin-top: 0; }
+.pv.site { display: flex; align-items: center; padding: 34px 34px 34px 0; }
+.pv.site .win { position: static; width: 100%; }
+.win { position: absolute; background: #ffffff; color: #0e1230; border-radius: 16px; box-shadow: 0 24px 50px rgba(8, 10, 35, 0.32); overflow: hidden; font-size: 12px; transition: translate 0.35s ease; }
+.pcard:hover .win { translate: 0 -8px; }
+.bar { display: flex; align-items: center; gap: 6px; padding: 11px 14px; border-bottom: 1px solid #eceef7; }
+.bar b { width: 9px; height: 9px; border-radius: 50%; background: #d7daec; }
+.bar span { margin-left: 8px; font-weight: 700; }
+.ln { height: 7px; border-radius: 4px; background: #e6e8f4; }
+.row { display: flex; align-items: center; gap: 12px; padding: 11px 16px; border-bottom: 1px solid #eef0f8; }
+.pill { margin-left: auto; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.col { display: block; flex: 1; border-radius: 6px 6px 0 0; background: #3a4df0; transform-origin: bottom; animation: grow 2.4s ease-in-out infinite alternate; }
+.mascot { position: absolute; left: 50%; bottom: 0; width: 301px; height: 320px; max-width: none; margin-left: -150px; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
+
+/* "Visit the site" links on top of a card */
+.visit { position: absolute; z-index: 3; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #ffffff; color: #0e1230; font-weight: 700; font-size: 13px; box-shadow: 0 6px 16px rgba(14, 18, 48, 0.18); }
+.visit.maison, .visit.cozy { top: 18px; right: 18px; }
+
+@media (max-width: 900px) {
+  .bento { grid-template-columns: minmax(0, 1fr); }
+  .wide .pv { flex-basis: 100%; min-height: 0; padding: 0 20px 24px; }
 }
 
-.delay-1 { animation-delay: 60ms; }
-.delay-2 { animation-delay: 140ms; }
-.delay-3 { animation-delay: 220ms; }
-.delay-4 { animation-delay: 320ms; }
-.delay-5 { animation-delay: 420ms; }
-.delay-6 { animation-delay: 540ms; }
-
-.reveal {
-  opacity: 1;
-  transform: translateY(0);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+/* ---------- case study pages ---------- */
+.read-bar { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; background: #ef4444; transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  /* length and colour both follow how far you have read */
+  .read-bar { animation: read linear both, tint step-end both; animation-timeline: scroll(root), scroll(root); }
+}
+/* one colour for each quarter of the page, picked at random by ReadBar */
+@keyframes tint { 0% { background: var(--read-1, #ef4444); } 25% { background: var(--read-2, #3b82f6); } 50% { background: var(--read-3, #22c55e); } 75%, 100% { background: var(--read-4, #ffc233); } }
+@keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.stage-in { display: flex; justify-content: center; padding-top: 18px; animation: rise .9s ease both; }
+.floaty { animation: floaty 6s ease-in-out infinite; max-width: 100%; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-12px) rotate(.6deg); } }
+.case-art { position: relative; width: 540px; height: 236px; overflow: hidden; border-radius: 26px; border: 1px solid #343a6b; background: #161b42; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.case-canvas { position: absolute; left: 0; top: 0; width: 270px; height: 118px; transform: scale(2); transform-origin: 0 0; }
+.case-frame { width: 540px; max-width: 100%; overflow: hidden; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.case-maison { display: flex; justify-content: center; height: 260px; background: linear-gradient(160deg,#8e1a26,#d8402b); }
+.case-maison img { height: 100%; width: auto; object-fit: contain; object-position: bottom; }
+.step-dot { display: inline-flex; flex: none; height: 30px; width: 30px; align-items: center; justify-content: center; border-radius: 50%; background: #3a4df0; color: #fff; font-size: 14px; }
+.timeline { position: relative; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(#3a4df0, #2fd3a0); }
+.time-dot { position: absolute; left: 0; top: 4px; height: 16px; width: 16px; border-radius: 50%; border: 4px solid #3a4df0; background: #fff; animation: pop 2.4s ease-in-out infinite; }
+@media (max-width: 639px) {
+  .case-art { width: 324px; height: 142px; border-radius: 18px; }
+  .case-canvas { transform: scale(1.2); }
+  .case-maison { height: 190px; }
+  .case-intro h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .stage-in, .time-dot, .case-canvas * { animation: none !important; }
 }
 
-.reveal:not(.in-view) {
-  transform: translateY(12px);
+/* room for the "Visit" link, so it sits top right like the Maison one */
+@media (min-width: 901px) {
+  .pv.site { padding-top: 70px; }
 }
 
-/* Systems Architecture Dot Grid & Mesh Backgrounds */
-.bg-dot-grid {
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.12) 0%, transparent 65%),
-    radial-gradient(rgba(203, 213, 225, 0.18) 1.5px, transparent 1.5px);
-  background-size: 100% 100%, 32px 32px;
+/* ---------- phones: the same cards, shorter ---------- */
+@media (max-width: 639px) {
+  .ptext, .wide .ptext { gap: 9px; padding: 22px 22px 16px; }
+  .ptext h3, .wide .ptext h3 { font-size: 26px; }
+  .pv { zoom: 0.6; }
+  .bento { gap: 12px; }
+  /* the "Visit" link gets its own row under the card, so it never crowds the words */
+  .visit, .visit.maison, .visit.cozy { position: static; display: flex; justify-content: center; min-height: 44px; margin-top: 8px; white-space: nowrap; border: 1px solid #e1e2ee; box-shadow: none; font-size: 14px; }
+  .bento > div:has(.visit) .pcard { height: auto; }
 }
 
-html.light .bg-dot-grid {
-  background-image: 
-    radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.08) 0%, transparent 65%),
-    radial-gradient(rgba(100, 116, 139, 0.2) 1.5px, transparent 1.5px);
-  background-size: 100% 100%, 32px 32px;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
-
-.bg-mesh-lines {
-  background-size: 80px 80px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-}
-
-html.light .bg-mesh-lines {
-  background-size: 80px 80px;
-  background-image: 
-    linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-}
-
-
