@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Carousel from "@/components/ui/Carousel";
+import Fold from "@/components/ui/Fold";
 import Headline from "@/components/ui/Headline";
 import Network from "@/components/ui/Network";
 import Services from "@/components/ui/Services";
@@ -58,7 +59,7 @@ function Jobs({ title, jobs }: { title: string; jobs: typeof current }) {
       <h3 className="rv text-xl font-bold">{title}</h3>
       <div className={JOB_GRID}>
         {jobs.map((j) => (
-          <div key={j.role} className={`${j.motion} border-t-[6px] pt-[18px] ${j.border}`}>
+          <div key={j.role} className={`${j.motion} border-t-[6px] pt-[18px] ${j.border} ${jobs.length === 1 ? "sm:max-w-sm" : ""}`}>
             <span className="text-sm font-bold">{j.since}</span>
             <h4 className="font-display whitespace-nowrap text-[clamp(13px,3.9vw,22px)] font-bold sm:whitespace-normal sm:text-[22px]">{j.role}</h4>
             <p className="text-[#4a4f70]">{j.text}</p>
@@ -77,16 +78,12 @@ export default function HomePage() {
         <div className="relative">
           <SiteHeader />
           <div className="intro flex flex-col items-center gap-4 px-5 pt-4 text-center sm:gap-3 sm:pt-2.5">
-            <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-[#343a6b] px-3 py-1.5 text-[clamp(9px,2.8vw,11px)] sm:gap-2.5 sm:px-4 sm:py-2 sm:text-sm">
-              <span className="h-2.5 w-2.5 rounded-full bg-[#2fd3a0]" />
-              Open to roles and consulting work · Lagos and remote
-            </span>
             <h1 className="text-[30px] sm:text-[clamp(38px,4.8vw,64px)] font-bold leading-[1.08] tracking-tight [text-wrap:balance]">
               Hi, I&apos;m Tioluwani.
               <Headline />
             </h1>
             <p className="max-w-[620px] text-[15px] text-[#c3c7e6] sm:text-[19px]">
-              A software engineer and IT consultant who has built banking software, and a motion designer on the side.
+              A software engineer and IT consultant who has built banking software, and a motion designer on the side. <strong className="whitespace-nowrap text-white">Open to new roles.</strong>
             </p>
             <a href="#work" className="inline-flex min-h-11 items-center rounded-full bg-white px-6 sm:min-h-[50px] sm:px-7 font-bold text-[#0e1230]">See my work</a>
           </div>
@@ -97,7 +94,7 @@ export default function HomePage() {
       <section id="work" className={`${WRAP} flex flex-col gap-8`}>
         <h2 className={H2}>Work I&apos;m proud of</h2>
         <WorkGrid />
-        <p className="text-xs text-[#4a4f70]">Cozy Health shows its public website. The other screens are illustrations.</p>
+        <p className="text-xs text-[#4a4f70]">Screens are illustrative, except Cozy Health.</p>
         <div className="rv flex flex-wrap items-center gap-x-3.5 gap-y-1.5 whitespace-nowrap text-[clamp(12px,3.7vw,17px)] sm:gap-x-6">
           <strong className="w-full sm:w-auto">More case studies:</strong>
           {more.map((m) => (
@@ -123,7 +120,7 @@ export default function HomePage() {
             <h3 className="whitespace-nowrap text-[clamp(15px,4.4vw,22px)] font-bold sm:whitespace-normal sm:text-[22px]">Hiring? The 30-second version</h3>
             <p><strong>Role</strong><br />Full stack engineer, Java and React</p>
             <p><strong>Current roles</strong><br />Development Manager and IT Consultant<br />Freelance Software Engineer<br />Backend Developer</p>
-            <p><strong>Based</strong><br />Lagos, Nigeria</p>
+            <p><strong>Works</strong><br />Remote (UTC+1)</p>
           </div>
         </section>
       </div>
@@ -152,11 +149,15 @@ export default function HomePage() {
         </div>
         <div className="rv d2">
           <h3 className="text-2xl font-bold">Certifications</h3>
-          <ul className="pt-3">
-            {certifications.map((c) => (
-              <li key={c}>{c}</li>
-            ))}
-          </ul>
+          <div className="pt-3">
+            <Fold label="certifications">
+              <ul>
+                {certifications.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </Fold>
+          </div>
         </div>
         <div className="rv d3">
           <h3 className="text-2xl font-bold">Education</h3>
@@ -171,7 +172,7 @@ export default function HomePage() {
             <h2 className="max-w-[900px] text-[clamp(32px,4.6vw,56px)] font-bold leading-[1.12] tracking-tight">
               Have a role, or a system that&apos;s slowing you down?
             </h2>
-            <p className="pt-3.5 text-lg">Based in Lagos. Open to remote work.</p>
+            <p className="pt-3.5 text-lg">Working remotely, UTC+1.</p>
           </div>
           <div className="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))]">
             <a href={`mailto:${EMAIL}?subject=Job%20opportunity`} className="rv-l lift flex flex-col gap-2 rounded-3xl bg-white p-[30px] text-[#0e1230]">
@@ -185,7 +186,7 @@ export default function HomePage() {
               <strong className="pt-2.5">Email me about a project →</strong>
             </a>
           </div>
-          <a href={`mailto:${EMAIL}`} className="font-display self-start text-[clamp(19px,3.2vw,34px)] font-bold underline [overflow-wrap:anywhere]">
+          <a href={`mailto:${EMAIL}`} className="font-display inline-flex min-h-11 items-center self-start text-[clamp(19px,3.2vw,34px)] font-bold underline [overflow-wrap:anywhere]">
             {EMAIL}
           </a>
           <div className="flex flex-wrap gap-x-6 gap-y-1.5">

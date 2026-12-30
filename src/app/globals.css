@@ -110,21 +110,52 @@ h3,
 
 /* "Visit the site" links on top of a card */
 .visit { position: absolute; z-index: 3; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; background: #ffffff; color: #0e1230; font-weight: 700; font-size: 13px; box-shadow: 0 6px 16px rgba(14, 18, 48, 0.18); }
-.visit.maison { top: 18px; right: 18px; }
-.visit.cozy { left: 32px; bottom: 26px; }
+.visit.maison, .visit.cozy { top: 18px; right: 18px; }
 
 @media (max-width: 900px) {
   .bento { grid-template-columns: minmax(0, 1fr); }
   .wide .pv { flex-basis: 100%; min-height: 0; padding: 0 20px 24px; }
-  .visit.cozy { left: auto; bottom: auto; right: 18px; top: 18px; }
+}
+
+/* ---------- case study pages ---------- */
+.read-bar { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; background: linear-gradient(90deg, #2fd3a0, #ffc233, #ff6b4a); transform-origin: left; transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .read-bar { animation: read linear both; animation-timeline: scroll(root); }
+}
+@keyframes read { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.stage-in { display: flex; justify-content: center; padding-top: 18px; animation: rise .9s ease both; }
+.floaty { animation: floaty 6s ease-in-out infinite; max-width: 100%; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-12px) rotate(.6deg); } }
+.case-art { position: relative; width: 540px; height: 236px; overflow: hidden; border-radius: 26px; border: 1px solid #343a6b; background: #161b42; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.case-canvas { position: absolute; left: 0; top: 0; width: 270px; height: 118px; transform: scale(2); transform-origin: 0 0; }
+.case-frame { width: 540px; max-width: 100%; overflow: hidden; border-radius: 26px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.case-maison { display: flex; justify-content: center; height: 260px; background: linear-gradient(160deg,#8e1a26,#d8402b); }
+.case-maison img { height: 100%; width: auto; object-fit: contain; object-position: bottom; }
+.step-dot { display: inline-flex; flex: none; height: 30px; width: 30px; align-items: center; justify-content: center; border-radius: 50%; background: #3a4df0; color: #fff; font-size: 14px; }
+.timeline { position: relative; }
+.timeline::before { content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(#3a4df0, #2fd3a0); }
+.time-dot { position: absolute; left: 0; top: 4px; height: 16px; width: 16px; border-radius: 50%; border: 4px solid #3a4df0; background: #fff; animation: pop 2.4s ease-in-out infinite; }
+@media (max-width: 639px) {
+  .case-art { width: 324px; height: 142px; border-radius: 18px; }
+  .case-canvas { transform: scale(1.2); }
+  .case-maison { height: 190px; }
+  .case-intro h1 { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floaty, .stage-in, .time-dot, .case-canvas * { animation: none !important; }
+}
+
+/* room for the "Visit" link, so it sits top right like the Maison one */
+@media (min-width: 901px) {
+  .pv.site { padding-top: 70px; }
 }
 
 /* ---------- phones: the same cards, shorter ---------- */
 @media (max-width: 639px) {
   .ptext, .wide .ptext { gap: 9px; padding: 22px 22px 16px; }
   .ptext h3, .wide .ptext h3 { font-size: 26px; }
-  .pv { zoom: 0.72; }
-  .bento { gap: 16px; }
+  .pv { zoom: 0.6; }
+  .bento { gap: 12px; }
   /* the "Visit" link gets its own row under the card, so it never crowds the words */
   .visit, .visit.maison, .visit.cozy { position: static; display: flex; justify-content: center; min-height: 44px; margin-top: 8px; white-space: nowrap; border: 1px solid #e1e2ee; box-shadow: none; font-size: 14px; }
   .bento > div:has(.visit) .pcard { height: auto; }

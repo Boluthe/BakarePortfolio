@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     template: "%s - Tioluwani Bakare",
   },
   description:
-    "Production-proven Full Stack Software Engineer specializing in Java 17, Spring Boot, microservices, enterprise banking systems, and modern React/Next.js frontends. Based in Lagos, Nigeria.",
+    "Full stack software engineer working with Java 17, Spring Boot and React/Next.js, with banking experience. IT consultant and motion designer. Working remotely, UTC+1.",
   keywords: [
     "Tioluwani Bakare",
     "Bakare Tioluwani Boluwatife",
@@ -28,8 +28,8 @@ export const metadata: Metadata = {
     "React Developer",
     "Next.js Engineer",
     "Union Bank of Nigeria",
-    "Lagos Software Engineer",
-    "Nigerian Backend Developer",
+    "Remote Software Engineer",
+    "Remote Backend Developer",
     "Microservices Architecture",
     "PostgreSQL",
     "Oracle DB 12c",
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Tioluwani Bakare - Full Stack Engineer | Java, Spring Boot & Next.js",
     description:
-      "Full stack engineer building Java/Spring Boot backends and React/TypeScript frontends. Production banking experience at Union Bank of Nigeria. Open to remote and Lagos-based work.",
+      "Full stack engineer building Java/Spring Boot backends and React/TypeScript frontends. Production banking experience at Union Bank of Nigeria. Open to remote work, UTC+1.",
     url: siteUrl,
     siteName: "Tioluwani Bakare Portfolio",
-    locale: "en_NG",
+    locale: "en_US",
     type: "website",
     images: [
       {
-        url: "/profile.jpg",
+        url: "/og.png",
         width: 1200,
         height: 630,
         alt: "Tioluwani Bakare - Full Stack Engineer Portfolio & Case Studies",
@@ -67,9 +67,9 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Tioluwani Bakare - Full Stack Software Engineer",
     description:
-      "Production Java/Spring Boot & React/Next.js engineer. Shipped enterprise banking systems and AI-powered SaaS platforms.",
+      "Java/Spring Boot and React/Next.js engineer with banking experience.",
     creator: "@boluthecreator",
-    images: ["/profile.jpg"],
+    images: ["/og.png"],
   },
   robots: {
     index: true,
@@ -81,9 +81,6 @@ export const metadata: Metadata = {
       "max-image-preview": "large",
       "max-snippet": -1,
     },
-  },
-  verification: {
-    google: "google-site-verification=XXXXXXXX", // Ready for custom verification token
   },
 };
 

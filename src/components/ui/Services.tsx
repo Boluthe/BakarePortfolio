@@ -26,14 +26,14 @@ export default function Services() {
 
   return (
     <>
-      <div className="rv d2 flex flex-wrap gap-2.5">
+      <div className="rv d2 flex gap-2 sm:gap-2.5">
         {services.map((s, i) => (
           <button
             key={s.name}
             type="button"
             aria-pressed={picked === i}
             onClick={() => setPicked(i)}
-            className={`font-display min-h-[52px] rounded-full border border-[#0e1230] px-7 font-bold ${picked === i ? "bg-[#0e1230] text-white" : "bg-white text-[#0e1230]"}`}
+            className={`font-display min-h-[52px] whitespace-nowrap rounded-full border border-[#0e1230] px-4 text-sm font-bold sm:px-7 sm:text-base ${picked === i ? "bg-[#0e1230] text-white" : "bg-white text-[#0e1230]"}`}
           >
             {s.name}
           </button>
@@ -49,6 +49,26 @@ export default function Services() {
             <li key={item} className="rounded-2xl bg-white px-5 py-4 font-bold text-[#0e1230]">{item}</li>
           ))}
         </ul>
+        {panel.name === "Consulting" && (
+          <div className="basis-full rounded-3xl bg-white p-6 text-[#0e1230]">
+            <p className="text-sm font-bold text-[#4a4f70]">Example · Maison Darlington, a restaurant</p>
+            <dl className="mt-3 grid gap-4 sm:grid-cols-3">
+              <div>
+                <dt className="font-bold">The problem</dt>
+                <dd>Every price change needed a developer.</dd>
+              </div>
+              <div>
+                <dt className="font-bold">What I did</dt>
+                <dd>Built an admin dashboard, with access set by role.</dd>
+              </div>
+              <div>
+                <dt className="font-bold">The result</dt>
+                <dd>The owner now changes prices without one.</dd>
+              </div>
+            </dl>
+            <a href="/case-studies/maison-darlington" className="mt-3 inline-flex min-h-11 items-center font-bold underline">Read the case study</a>
+          </div>
+        )}
       </div>
     </>
   );

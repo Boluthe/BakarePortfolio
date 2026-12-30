@@ -8,7 +8,7 @@ const links = [
 export default function SiteHeader() {
   return (
     <nav className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3.5 px-5 py-3.5 sm:px-12">
-      <a href="/" className="font-display text-[19px] font-bold">Tioluwani Bakare</a>
+      <a href="/" className="font-display inline-flex min-h-11 items-center text-[19px] font-bold">Tioluwani Bakare</a>
       <div className="flex items-center gap-6 text-[15px]">
         {links.map((l) => (
           <a key={l.href} href={l.href} className="hidden min-h-11 items-center hover:opacity-80 sm:inline-flex">{l.label}</a>

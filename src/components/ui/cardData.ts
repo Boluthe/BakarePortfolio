@@ -19,6 +19,8 @@ export interface Card {
   tag: string;
   title: string;
   note: string;
+  /** case study this card opens when clicked */
+  slug?: string;
   bg: string;
   fg: string;
   art: Shape[];
@@ -121,15 +123,15 @@ const SKIN = {
 const INK = "#0e1230";
 
 const work: Card[] = [
-  { tag: "Banking · Union Bank", title: "CMR System", note: "Union Bank customer reporting", bg: SKIN.coral, fg: INK, art: reportArt },
-  { tag: "AI · Project", title: "InvoiceAgent", note: "AI follow-ups for invoices", bg: SKIN.mint, fg: INK, art: invoiceArt },
-  { tag: "Client site · Live", title: "Maison Darlington", note: "Menu run from a dashboard", bg: SKIN.amber, fg: INK, art: screenshotArt },
-  { tag: "Contract · Pre-launch", title: "Cozy Health", note: "Mental health app and CMS", bg: SKIN.white, fg: INK, art: wellbeingArt },
-  { tag: "Retail · Live", title: "FMCG POS", note: "Point of sale that works offline", bg: SKIN.lilac, fg: INK, art: offlineArt },
-  { tag: "Fintech · Demo", title: "IROKO AI", note: "Compliance in 7 days", bg: SKIN.sky, fg: INK, art: rulesArt },
-  { tag: "Fintech · Project", title: "RenCash", note: "Digital loan approvals", bg: SKIN.pink, fg: INK, art: loanArt },
-  { tag: "Retail · Project", title: "Stock Platform", note: "Inventory across warehouses", bg: SKIN.lime, fg: INK, art: stockArt },
-  { tag: "PropTech · In progress", title: "PermitAI", note: "Permit approval workflows", bg: SKIN.peach, fg: INK, art: permitArt },
+  { tag: "Banking · Union Bank", title: "CMR System", slug: "cmr-system", note: "Union Bank customer reporting", bg: SKIN.coral, fg: INK, art: reportArt },
+  { tag: "AI · Project", title: "InvoiceAgent", slug: "invoice-agent", note: "AI follow-ups for invoices", bg: SKIN.mint, fg: INK, art: invoiceArt },
+  { tag: "Client site · Live", title: "Maison Darlington", slug: "maison-darlington", note: "Menu run from a dashboard", bg: SKIN.amber, fg: INK, art: screenshotArt },
+  { tag: "Contract · Pre-launch", title: "Cozy Health", slug: "cozy-health", note: "Mental health app and CMS", bg: SKIN.white, fg: INK, art: wellbeingArt },
+  { tag: "Retail · Live", title: "FMCG POS", slug: "fmcg-pos", note: "Point of sale that works offline", bg: SKIN.lilac, fg: INK, art: offlineArt },
+  { tag: "Fintech · Demo", title: "IROKO AI", slug: "iroko-ai", note: "Compliance demo, built in 7 days", bg: SKIN.sky, fg: INK, art: rulesArt },
+  { tag: "Fintech · Project", title: "RenCash", slug: "rencash", note: "Digital loan approvals", bg: SKIN.pink, fg: INK, art: loanArt },
+  { tag: "Retail · Project", title: "Stock Platform", slug: "inventory-management", note: "Inventory across warehouses", bg: SKIN.lime, fg: INK, art: stockArt },
+  { tag: "PropTech · In progress", title: "PermitAI", slug: "permit-ai", note: "Permit approval workflows", bg: SKIN.peach, fg: INK, art: permitArt },
   { tag: "Motion", title: "Ideas, animated", note: "Graphics and motion design", bg: SKIN.cobalt, fg: "#ffffff", art: motionArt },
 ];
 

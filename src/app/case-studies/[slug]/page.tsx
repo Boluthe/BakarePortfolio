@@ -2,6 +2,10 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import SiteHeader from "@/components/ui/SiteHeader";
+import CaseArt from "@/components/ui/CaseArt";
+import Fold from "@/components/ui/Fold";
+import Network from "@/components/ui/Network";
+import Year from "@/components/ui/Year";
 import { caseStudies, getCaseStudyBySlug } from "@/data/caseStudies";
 
 export function generateStaticParams() {
@@ -35,7 +39,7 @@ export async function generateMetadata({
       tags: cs.stack,
       images: [
         {
-          url: "/profile.jpg",
+          url: "/og.png",
           width: 1200,
           height: 630,
           alt: `${cs.title} Case Study Architecture & Performance`,
@@ -46,7 +50,7 @@ export async function generateMetadata({
       card: "summary_large_image",
       title: `${cs.title} - Software Architecture Case Study`,
       description: cs.tagline,
-      images: ["/profile.jpg"],
+      images: ["/og.png"],
       creator: "@boluthecreator",
     },
   };
@@ -64,9 +68,13 @@ export default function CaseStudyPage({
 
   return (
     <div className="overflow-x-clip">
-      <header className="bg-[#0e1230] text-white">
-        <SiteHeader />
-        <div className="intro mx-auto flex max-w-3xl flex-col gap-4 px-5 pb-16 pt-10">
+      <div className="read-bar" aria-hidden />
+      <header className="relative bg-[#0e1230] text-white">
+        <Network />
+        <div className="relative">
+          <SiteHeader />
+        </div>
+        <div className="intro case-intro relative mx-auto flex max-w-3xl flex-col gap-4 px-5 pb-10 pt-6 sm:pb-16 sm:pt-10">
           <Link href="/#work" className="inline-flex min-h-11 items-center text-sm font-bold text-[#c3c7e6]">← Back to work</Link>
           <div className="flex flex-wrap gap-2 text-sm font-bold">
             <span className="rounded-full bg-[#2fd3a0] px-4 py-1.5 text-[#0e1230]">{cs.status}</span>
@@ -83,41 +91,50 @@ export default function CaseStudyPage({
               {cs.availableOnRequest && <a href="mailto:bakaretioluwani@yahoo.com?subject=Portfolio%20request" className={`${BUTTON} border border-white`}>Available on request</a>}
             </div>
           ) : null}
+          <CaseArt slug={cs.slug} title={cs.title} />
         </div>
       </header>
 
-      <main className="mx-auto flex max-w-3xl flex-col gap-12 px-5 py-16">
+      <main className="mx-auto flex max-w-3xl flex-col gap-9 px-5 py-10 sm:gap-12 sm:py-16">
         <Section label="The problem">
-          <p>{cs.problem}</p>
+          <p className="rv-l rounded-3xl border border-[#e1e2ee] bg-white p-5 sm:p-6">{cs.problem}</p>
         </Section>
 
         <Section label="The solution">
-          <p>{cs.solution}</p>
+          <p className="rv-r rounded-3xl border border-[#e1e2ee] bg-white p-5 sm:p-6">{cs.solution}</p>
         </Section>
 
         {cs.architectureBreakdown && cs.architectureBreakdown.length > 0 && (
           <Section label="How it was built">
-            <div className="flex flex-col gap-4">
-              {cs.architectureBreakdown.map((item) => (
-                <div key={item.label} className="rv rounded-3xl border border-[#e1e2ee] bg-white p-6">
-                  <h3 className="mb-2 text-lg font-bold">{item.label}</h3>
-                  <p className="text-[#4a4f70]">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <Fold label="how it was built">
+              <div className="flex flex-col gap-4">
+                {cs.architectureBreakdown.map((item, i) => (
+                  <div key={item.label} className="rv lift rounded-3xl border border-[#e1e2ee] bg-white p-5 sm:p-6">
+                    <h3 className="mb-2 flex items-center gap-3 text-lg font-bold">
+                      <span className="step-dot" aria-hidden>{i + 1}</span>
+                      {item.label}
+                    </h3>
+                    <p className="text-[#4a4f70]">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </Fold>
           </Section>
         )}
 
         {cs.evolution && cs.evolution.length > 0 && (
           <Section label="How it improved">
-            <div className="flex flex-col gap-6">
-              {cs.evolution.map((item) => (
-                <div key={item.phase} className="rv border-l-[6px] border-[#3a4df0] pl-5">
-                  <h3 className="mb-1 font-bold">{item.phase}</h3>
-                  <p className="text-[#4a4f70]">{item.details}</p>
-                </div>
-              ))}
-            </div>
+            <Fold label="how it improved">
+              <div className="timeline flex flex-col gap-6">
+                {cs.evolution.map((item) => (
+                  <div key={item.phase} className="rv-r relative pl-7">
+                    <span className="time-dot" aria-hidden />
+                    <h3 className="mb-1 font-bold">{item.phase}</h3>
+                    <p className="text-[#4a4f70]">{item.details}</p>
+                  </div>
+                ))}
+              </div>
+            </Fold>
           </Section>
         )}
 
@@ -146,7 +163,7 @@ export default function CaseStudyPage({
           <Section label="Tools">
             <div className="flex flex-wrap gap-2">
               {cs.stack.map((tech) => (
-                <span key={tech} className="rounded-full border border-[#e1e2ee] bg-white px-4 py-2 text-sm font-bold">{tech}</span>
+                <span key={tech} className="rv-z lift rounded-full border border-[#e1e2ee] bg-white px-4 py-2 text-sm font-bold">{tech}</span>
               ))}
             </div>
           </Section>
@@ -160,7 +177,7 @@ export default function CaseStudyPage({
             <a href="mailto:bakaretioluwani@yahoo.com?subject=Project%20enquiry" className={`${BUTTON} bg-[#ffc233] text-[#0e1230]`}>Discuss a project</a>
             <Link href="/#work" className={`${BUTTON} border border-white`}>All work</Link>
           </div>
-          <p className="text-sm">© 2026 Bakare Tioluwani Boluwatife</p>
+          <p className="text-sm">© <Year /> Bakare Tioluwani Boluwatife</p>
         </div>
       </footer>
     </div>

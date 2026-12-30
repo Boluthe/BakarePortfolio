@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cardSets } from "./cardData";
 
@@ -29,7 +30,8 @@ export default function Carousel() {
   const ring = useRef<HTMLDivElement>(null);
   const angle = useRef(0);
   const target = useRef<number | null>(null);
-  const drag = useRef<{ x: number; angle: number } | null>(null);
+  const drag = useRef<{ x: number; y: number; angle: number; slug?: string } | null>(null);
+  const router = useRouter();
   const swap = useRef<ReturnType<typeof setTimeout>>();
   const playingRef = useRef(playing);
   playingRef.current = playing;
@@ -48,10 +50,10 @@ export default function Carousel() {
     const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
     const resize = () => {
       const width = stage.current?.clientWidth ?? 1440;
-      // on a phone the cards stay close to full size, so their words can be read
+      // a phone shows the same ring as a laptop, shrunk to fit and spinning a little faster
       const small = window.innerWidth < 640;
       setPhone(small);
-      setScale(small ? Math.min(1, width / 375) : Math.max(0.62, Math.min(1, width / 1180)));
+      setScale(small ? Math.min(0.75, (width / 375) * 0.52) : Math.max(0.62, Math.min(1, width / 1180)));
     };
     resize();
     window.addEventListener("resize", resize);
@@ -66,8 +68,8 @@ export default function Carousel() {
           angle.current = target.current;
           target.current = null;
         }
-      } else if (playingRef.current && !phoneRef.current && !calm.matches && !drag.current) {
-        angle.current -= dt * 18;
+      } else if (playingRef.current && !calm.matches && !drag.current) {
+        angle.current -= dt * (phoneRef.current ? 26 : 18);
       }
       if (ring.current) ring.current.style.transform = `translateZ(-500px) rotateX(-3deg) rotateY(${angle.current}deg)`;
       frame = requestAnimationFrame(tick);
@@ -92,19 +94,8 @@ export default function Carousel() {
     target.current = Math.round(from / STEP) * STEP + by;
   }, []);
   const release = () => {
-    // on a phone, settle with one card facing the visitor
-    if (drag.current && phoneRef.current) turn(0);
     drag.current = null;
   };
-
-  // phones show one card at a time instead of spinning without a stop
-  useEffect(() => {
-    if (!phone || !playing || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
-      if (!drag.current) turn(-STEP);
-    }, 2000);
-    return () => clearInterval(timer);
-  }, [phone, playing, turn]);
 
   const photo = phone ? 150 : Math.round(356 * scale);
   const cardTop = photo + 38; // phones only: where the front card starts
@@ -117,13 +108,21 @@ export default function Carousel() {
         style={{ height: phone ? Math.round(cardTop + 236 * scale) : Math.round(600 * scale), touchAction: "pan-y" }}
         onPointerCancel={release}
         onPointerDown={(e) => {
-          drag.current = { x: e.clientX, angle: angle.current };
+          const slug = (e.target as HTMLElement).closest<HTMLElement>("[data-slug]")?.dataset.slug;
+          drag.current = { x: e.clientX, y: e.clientY, angle: angle.current, slug };
           target.current = null;
         }}
         onPointerMove={(e) => {
           if (drag.current) angle.current = drag.current.angle + (e.clientX - drag.current.x) * 0.25;
         }}
-        onPointerUp={release}
+        onPointerUp={(e) => {
+          // a click, not a drag: open that card's case study
+          const start = drag.current;
+          release();
+          if (start?.slug && Math.hypot(e.clientX - start.x, e.clientY - start.y) < 8) {
+            router.push(`/case-studies/${start.slug}`);
+          }
+        }}
         onPointerLeave={release}
       >
         {/* kept flat, outside the 3D scene: a photo inside it gets resampled and looks soft */}
@@ -148,7 +147,8 @@ export default function Carousel() {
                   Array.from({ length: STRIPS }, (_, s) => (
                     <div
                       key={`${i}-${s}`}
-                      className="absolute top-0 h-[230px] overflow-hidden"
+                      data-slug={card.slug}
+                      className={`absolute top-0 h-[230px] overflow-hidden${card.slug ? " pointer-events-auto cursor-pointer" : ""}`}
                       style={{
                         left: -(stripWidth + 2) / 2,
                         width: stripWidth + 2,

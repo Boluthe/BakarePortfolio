@@ -5,22 +5,14 @@ export default function manifest(): MetadataRoute.Manifest {
     name: "Tioluwani Bakare — Full Stack Engineer Portfolio",
     short_name: "Bakare Portfolio",
     description:
-      "Interactive portfolio and enterprise banking/AI system architectures of Tioluwani Bakare, Full Stack Engineer.",
+      "Portfolio of Tioluwani Bakare: full stack engineer, IT consultant and motion designer.",
     start_url: "/",
     display: "standalone",
-    background_color: "#0d1117",
-    theme_color: "#10b981",
+    background_color: "#0e1230",
+    theme_color: "#0e1230",
     icons: [
-      {
-        src: "/profile.jpg",
-        sizes: "192x192",
-        type: "image/jpeg",
-      },
-      {
-        src: "/profile.jpg",
-        sizes: "512x512",
-        type: "image/jpeg",
-      },
+      { src: "/favicon-256.png", sizes: "256x256", type: "image/png" },
+      { src: "/favicon-512.png", sizes: "512x512", type: "image/png" },
     ],
   };
 }

@@ -16,15 +16,10 @@ export default function StructuredData() {
     image: `${siteUrl}/profile.jpg`,
     jobTitle: "Full Stack Software Engineer",
     description:
-      "Production-focused Full Stack Engineer specializing in Java 17, Spring Boot, microservices, React.js, Next.js, and Cloud observability. Proven banking system delivery experience at Union Bank of Nigeria.",
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Lagos",
-      addressCountry: "NG",
-    },
+      "Full stack engineer working with Java 17, Spring Boot, React.js, Next.js and cloud monitoring, with banking experience at Union Bank of Nigeria.",
     alumniOf: {
-      "@type": "Organization",
-      name: "Union Bank of Nigeria",
+      "@type": "CollegeOrUniversity",
+      name: "Babcock University",
     },
     knowsAbout: [
       "Java 17",
@@ -76,7 +71,7 @@ export default function StructuredData() {
     url: siteUrl,
     name: "Tioluwani Bakare — Full Stack Engineer Portfolio",
     description:
-      "Interactive portfolio and system architecture case studies of Tioluwani Bakare, Full Stack Software Engineer in Lagos, Nigeria.",
+      "Interactive portfolio and system architecture case studies of Tioluwani Bakare, Full Stack Software Engineer working remotely, UTC+1.",
     publisher: {
       "@id": `${siteUrl}/#person`,
     },
@@ -106,7 +101,7 @@ export default function StructuredData() {
         name: "Who is Tioluwani Bakare?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Bakare Tioluwani Boluwatife is a Full Stack Software Engineer based in Lagos, Nigeria, specializing in Java 17, Spring Boot, enterprise banking systems, and modern React/Next.js frontend applications.",
+          text: "Bakare Tioluwani Boluwatife is a Full Stack Software Engineer working remotely (UTC+1), specializing in Java 17, Spring Boot, enterprise banking systems, and modern React/Next.js frontend applications.",
         },
       },
       {
@@ -138,7 +133,7 @@ export default function StructuredData() {
         name: "Is Tioluwani Bakare available for contract or full-time software engineering roles?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, Tioluwani Bakare is actively open to work for remote or Lagos-based contract, freelance, and full-time software engineering roles.",
+          text: "Yes, Tioluwani Bakare is actively open to work for remote contract, freelance, and full-time software engineering roles.",
         },
       },
     ],
@@ -158,11 +153,6 @@ export default function StructuredData() {
         description: cs.tagline,
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Web, Cloud",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
         url: cs.liveUrl || cs.githubUrl || `${siteUrl}/case-studies/${cs.slug}`,
       },
     })),
