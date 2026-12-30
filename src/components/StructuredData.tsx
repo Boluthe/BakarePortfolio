@@ -14,9 +14,13 @@ export default function StructuredData() {
     alternateName: ["Tioluwani Bakare", "Bolu The Creator", "Boluthe"],
     url: siteUrl,
     image: `${siteUrl}/profile.jpg`,
-    jobTitle: "Full Stack Software Engineer",
+    jobTitle: ["Full Stack Software Engineer", "IT Consultant", "Motion Designer"],
+    worksFor: [
+      { "@type": "Organization", name: "Gas and Utilities Limited" },
+      { "@type": "Organization", name: "Alajo" },
+    ],
     description:
-      "Full stack engineer working with Java 17, Spring Boot, React.js, Next.js and cloud monitoring, with banking experience at Union Bank of Nigeria.",
+      "Software engineer and IT consultant with banking software experience, and a motion designer on the side. Works with Java, Spring Boot, React, Next.js and Flutter. Open to new roles and consulting, remote.",
     alumniOf: {
       "@type": "CollegeOrUniversity",
       name: "Babcock University",
@@ -37,6 +41,12 @@ export default function StructuredData() {
       "RESTful APIs",
       "System Architecture",
       "SaaS Development",
+      "Flutter",
+      "IT consulting",
+      "Systems integration",
+      "Workflow automation",
+      "Motion design",
+      "Motion graphics",
     ],
     hasCredential: [
       {
@@ -69,9 +79,9 @@ export default function StructuredData() {
     "@type": "WebSite",
     "@id": `${siteUrl}/#website`,
     url: siteUrl,
-    name: "Tioluwani Bakare — Full Stack Engineer Portfolio",
+    name: "Tioluwani Bakare — Software Engineer and IT Consultant",
     description:
-      "Interactive portfolio and system architecture case studies of Tioluwani Bakare, Full Stack Software Engineer working remotely, UTC+1.",
+      "Portfolio and case studies of Tioluwani Bakare, software engineer and IT consultant working remotely, UTC+1.",
     publisher: {
       "@id": `${siteUrl}/#person`,
     },
@@ -101,23 +111,39 @@ export default function StructuredData() {
         name: "Who is Tioluwani Bakare?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Bakare Tioluwani Boluwatife is a Full Stack Software Engineer working remotely (UTC+1), specializing in Java 17, Spring Boot, enterprise banking systems, and modern React/Next.js frontend applications.",
+          text: "Bakare Tioluwani Boluwatife is a software engineer and IT consultant with banking software experience, and a motion designer on the side, working remotely (UTC+1).",
         },
       },
       {
         "@type": "Question",
-        name: "What is Tioluwani Bakare's primary tech stack and experience?",
+        name: "What does Tioluwani Bakare do now?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "His primary backend tech stack includes Java 17, Spring Boot, Spring Security, PostgreSQL, Oracle DB 12c, and RESTful APIs. On the frontend, he builds responsive web applications using React.js, Next.js, TypeScript, and Tailwind CSS. His DevOps & observability skills include Docker, Jenkins, Terraform, Prometheus, and the ELK Stack.",
+          text: "Development Manager and IT Consultant at Gas and Utilities Limited, Backend Developer at Alajo, and freelance Software Engineer.",
         },
       },
       {
         "@type": "Question",
-        name: "Does Tioluwani Bakare have enterprise banking or fintech experience?",
+        name: "What services does Tioluwani Bakare offer?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, Tioluwani Bakare designed and implemented the Customer Management & Reporting (CMR) system as a Java Backend Engineer at Union Bank of Nigeria, a tier-1 financial institution. He also developed Invoice Agent (an AI-assisted SaaS billing platform) and RenCash (a loan application and credit scoring platform).",
+          text: "Software engineering, IT consulting (systems integration, workflow automation, infrastructure and monitoring, enterprise systems and databases) and motion design.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What has Tioluwani Bakare built?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Projects include a customer management and reporting system at Union Bank of Nigeria, a restaurant ordering website with an admin dashboard for Maison Darlington, a mental health app and website for Cozy Health (pre-launch), and an offline point of sale system for retail.",
+        },
+      },
+      {
+        "@type": "Question",
+        name: "What is Tioluwani Bakare's tech stack?",
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: "Java, Spring Boot, Spring Security, PostgreSQL, Oracle DB, React, Next.js, TypeScript, Flutter, Docker, Jenkins, Terraform, Prometheus and the ELK Stack.",
         },
       },
       {
@@ -125,21 +151,21 @@ export default function StructuredData() {
         name: "What certifications does Tioluwani Bakare hold?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "He holds Oracle OCA and OCP certifications for Java SE 8, Oracle DB 12c Administrator certification, CompTIA A+ certification, and is a registered CPN (Computer Professionals of Nigeria) member.",
+          text: "Oracle OCA and OCP for Java SE 8, Oracle DB 12c Administration, CompTIA A+, and membership of CPN (Computer Professionals of Nigeria).",
         },
       },
       {
         "@type": "Question",
-        name: "Is Tioluwani Bakare available for contract or full-time software engineering roles?",
+        name: "Is Tioluwani Bakare available for work?",
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Yes, Tioluwani Bakare is actively open to work for remote contract, freelance, and full-time software engineering roles.",
+          text: "Yes, for new roles and consulting projects, working remotely. Contact: bakaretioluwani@yahoo.com.",
         },
       },
     ],
   };
 
-  // SoftwareApplication / Case Studies Schema list
+  // Case studies list
   const caseStudiesSchema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -148,12 +174,11 @@ export default function StructuredData() {
       "@type": "ListItem",
       position: index + 1,
       item: {
-        "@type": "SoftwareApplication",
+        "@type": "CreativeWork",
         name: cs.title,
         description: cs.tagline,
-        applicationCategory: "DeveloperApplication",
-        operatingSystem: "Web, Cloud",
-        url: cs.liveUrl || cs.githubUrl || `${siteUrl}/case-studies/${cs.slug}`,
+        url: `${siteUrl}/case-studies/${cs.slug}`,
+        creator: { "@id": `${siteUrl}/#person` },
       },
     })),
   };
